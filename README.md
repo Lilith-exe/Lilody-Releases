@@ -4,11 +4,22 @@ Let your viewers pick the next song. Lilody brings requests from Twitch, Kick an
 
 **[Download Lilody for Windows](https://github.com/Lilith-exe/Lilody-Releases/releases/latest)**
 
+## Changelog
+
+### 2.2.0
+
+- Added standalone support for Twitch and Kick. Youtube is a work in progress.
+- Sign in to stream and optional bot accounts separately and choose which account sends replies.
+- Redesigned and refined app ui
+- Customise player scale and text size per layout, and drag transparent pop-out players by their empty space.
+- Read release history under Settings → Changelog.
+- Kick and YouTube connection failures now show more specific guidance.
+
 ## Get started
 
 1. Download the **Windows x64 ZIP** from the latest release and extract the whole folder.
 2. Open **Lilody.exe**. Keep the `app` and `runtime` folders beside it.
-3. Follow **Setup Guide** to connect your Spotify Premium account and Streamer.bot. Choose the chats where you want to accept requests.
+3. Follow **Setup Guide** to connect Spotify Premium, then choose direct chat for Twitch or Kick, or connect through Streamer.bot. Use Streamer.bot for YouTube while standalone YouTube is in testing.
 4. Play something in Spotify and type `!sr` followed by a song name in chat.
 
 Already using a desktop build? Exit it from the tray before opening the new copy. Lilody picks up your saved queue and settings.
@@ -35,4 +46,4 @@ Without a WebSocket password, Lilody can listen to chat, but its built-in comman
 
 ### If something looks disconnected
 
-Open **Connections** to check Spotify and Streamer.bot. Keep Streamer.bot running with its WebSocket server started. Twitch, Kick and YouTube use the accounts you connected there. For YouTube, select a broadcast with an active live chat.
+Open **Connections** to check Spotify and Streamer.bot. For platforms using Streamer.bot, keep its WebSocket server running. For direct connections, check the stream and bot accounts in Lilody. For YouTube, select a broadcast with an active live chat.
