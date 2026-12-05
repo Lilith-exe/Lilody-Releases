@@ -68,6 +68,7 @@ You can reopen the Setup Guide from the sidebar whenever you like.
 | Command | What it does |
 |---|---|
 | `!sr <song and artist> or <Spotify link>` | Request a song. Also `!songrequest`. |
+| `!search <title or artist>` | Pick from up to four Spotify matches. Reply with the result number to request it or 5 to cancel. On Kick, use `!pick 2` for result two or `!pick 5` to cancel. Choices expire after 60 seconds by default. Available when Lilody handles song requests and receives a channel ID. |
 | `!sq [page]` | Show the upcoming requests. Also `!queue` and `!q`. |
 | `!np` | Show what's playing and who requested it. Also `!nowplaying`. |
 | `!wrongsong <song and artist> or <link>` | Swap your most recent waiting request for a different song. Also `!ws`. |
@@ -156,6 +157,10 @@ Open **Settings** and choose **Check for updates**. Lilody asks before it downlo
 <!-- lilody-changelog:start -->
 
 ### Latest
+
+### v2.3.0
+- Added interactive Spotify search in chat. Use !search to find a song and choose which result to request.
+- Improved request history to record removals, track changes after a skip request, and changes near the expected end of a song.
 
 ### v2.2.1
 - Added an automated check for updates on app open
