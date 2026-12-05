@@ -68,7 +68,11 @@ You can reopen the Setup Guide from the sidebar whenever you like.
 | Command | What it does |
 |---|---|
 | `!sr <song and artist> or <Spotify link>` | Request a song. Also `!songrequest`. |
-| `!search <title or artist>` | Pick from up to four Spotify matches. Reply with the result number to request it or 5 to cancel. On Kick, use `!pick 2` for result two or `!pick 5` to cancel. Choices expire after 60 seconds by default. Available when Lilody handles song requests and receives a channel ID. |
+| `!search <title or artist>` | Pick from up to four Spotify matches. Reply with the result number to request it or 5 to cancel. On Kick, use `!pick 2` for result two or `!pick 5` to cancel. Choices expire after 60 seconds by default. Search and selection use the same ownership switch and require a channel ID. |
+| `!commands` or `!help` | Browse available commands by page. Type `!sr help` for usage, aliases and an example. |
+| `!link` | Get the Spotify link for the current track. |
+| `!ytlink` | Find the current recording on YouTube using the stream channel's saved YouTube sign-in. A match requires a matching artist Topic upload, title and duration. |
+| `!blacklist song` or `!blacklist link` | Moderators can block the current song and artist, or just the exact Spotify track. Use `!blacklist confirm` within 60 seconds or `!blacklist cancel`. The desktop player and pop-outs also have a blacklist control. |
 | `!sq [page]` | Show the upcoming requests. Also `!queue` and `!q`. |
 | `!np` | Show what's playing and who requested it. Also `!nowplaying`. |
 | `!wrongsong <song and artist> or <link>` | Swap your most recent waiting request for a different song. Also `!ws`. |
@@ -132,7 +136,9 @@ If you want to integrate Lilody into your current Streamer.bot workflow or if yo
 2. To let Lilody reply in chat, turn on **Authentication** in Streamer.bot and enter the same password in Lilody. Without one, Lilody can read chat but its commands can't reply.
 3. Test the connection and finish setup.
 
-To manage commands from Streamer.bot instead, import **Lilody-Actions.sb** from the ZIP (it contains all 14 commands), open **Commands** in Lilody and turn on **Handle in Streamer.bot** for the commands you want. By default, Lilody handles every command. Each action can then be setup through Streamer.bot the same as any other and integrated into existing permission systems and reward systems.
+To manage commands from Streamer.bot instead, import **Lilody-Actions.sb** from the ZIP (20 callable actions), open **Commands** in Lilody and turn on **Handle in Streamer.bot** for the commands you want. By default, Lilody handles every command. Each action can then be setup through Streamer.bot the same as any other and integrated into existing permission systems and reward systems.
+
+For delegated search, bind **Search Spotify** to `!search` and **Select Search Result** to `!pick`. Both use the **!search · !pick** switch. Supply `lilodyChannelId` if your trigger does not provide the stream channel ID. **Command Help** serves both `!commands` and `!help`. Blacklist confirmation requires a moderator or broadcaster identity.
 
 ## Troubleshooting
 
@@ -157,6 +163,14 @@ Open **Settings** and choose **Check for updates**. Lilody asks before it downlo
 <!-- lilody-changelog:start -->
 
 ### Latest
+
+### v2.4.0
+- Added Settings → Song Requests to customise maximum song length, queue size, waiting requests per viewer, and per-viewer and whole-chat command cooldowns.
+- Added optional duplicate detection by song title and artist to catch alternate Spotify uploads.
+- Added !commands and !help to browse available commands. Type !sr help for usage, aliases and an example.
+- Added !link for the current Spotify track and !ytlink to look for a matching recording using the connected YouTube account.
+- Added a blacklist shortcut to the desktop player and pop-outs. Moderators can also use !blacklist song or !blacklist link in chat, then confirm before the track is blocked.
+- Added Streamer.bot controls for the new commands and six callable actions covering Spotify search, result selection, command help, song links and blacklisting. Import the updated Lilody-Actions.sb to use them.
 
 ### v2.3.0
 - Added interactive Spotify search in chat. Use !search to find a song and choose which result to request.
