@@ -172,6 +172,11 @@ Open **Settings** and choose **Check for updates**. Lilody asks before it downlo
 
 ### Latest
 
+### v2.6.0
+- Added YouTube and YouTube Music song requests. Lilody matches music links to Spotify and offers up to three choices for ambiguous matches. No YouTube sign-in is needed.
+- Added an Allow YouTube song links toggle in Settings > Song Requests. It is on by default.
+- Amazon Music and Apple Music links do not work yet. Support for both is planned.
+
 ### v2.5.0
 - Added saved Spotify playlists with editable aliases and a default stream playlist. Moderators can start a playlist immediately or shuffle it after the request queue finishes.
 - Added a Statistics page with period comparisons, request charts, top requesters, songs and artists.
