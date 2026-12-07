@@ -31,6 +31,10 @@
 
 ---
 
+## Playlists, statistics and announcements
+
+Open **Statistics** to see accepted requests and the most requested songs, artists and viewers by period. Totals cover requests retained in this profile. **Settings > Announcements** controls periodic song-request reminders per chat. The default is off. When enabled, the default interval is 30 minutes with at least 10 other messages. Streamer.bot waits for an eligible incoming message before sending. Activity-based reminders on direct Kick require the updated relay.
+
 ## What you get
 
 - **One queue for every chat.** Twitch, Kick and YouTube requests all sharing the same queue.
@@ -68,6 +72,8 @@ You can reopen the Setup Guide from the sidebar whenever you like.
 | Command | What it does |
 |---|---|
 | `!sr <song and artist> or <Spotify link>` | Request a song. Also `!songrequest`. |
+| `!default` | Moderators can schedule the default stream playlist after the current song and all requests. Use `!default status` or `!default cancel`. |
+| `!playlist <alias> now/after` | Moderators can start a saved playlist immediately or wait for requests to finish. Example: `!playlist puzzle-night after`. |
 | `!search <title or artist>` | Pick from up to four Spotify matches. Reply with the result number to request it or 5 to cancel. On Kick, use `!pick 2` for result two or `!pick 5` to cancel. Choices expire after 60 seconds by default. Search and selection use the same ownership switch and require a channel ID. |
 | `!commands` or `!help` | Browse available commands by page. Type `!sr help` for usage, aliases and an example. |
 | `!link` | Get the Spotify link for the current track. |
@@ -136,7 +142,9 @@ If you want to integrate Lilody into your current Streamer.bot workflow or if yo
 2. To let Lilody reply in chat, turn on **Authentication** in Streamer.bot and enter the same password in Lilody. Without one, Lilody can read chat but its commands can't reply.
 3. Test the connection and finish setup.
 
-To manage commands from Streamer.bot instead, import **Lilody-Actions.sb** from the ZIP (20 callable actions), open **Commands** in Lilody and turn on **Handle in Streamer.bot** for the commands you want. By default, Lilody handles every command. Each action can then be setup through Streamer.bot the same as any other and integrated into existing permission systems and reward systems.
+Save a Spotify playlist link or URI in **Settings → Playlists**. The default playlist and aliases are saved per profile. Automatic playback must be enabled for a scheduled return. Lilody requests Spotify shuffle on the playback device when the saved playlist takes over. Requests added before the handoff take priority. A paused track waits for playback to resume. An immediate start can replace the current song and keeps waiting requests, but is held if a request is already being sent to Spotify. If Spotify loses the device or a start is uncertain, use `!playlist status` to check before rearming.
+
+To manage commands from Streamer.bot instead, import **Lilody-Actions.sb** from the ZIP (22 callable actions), open **Commands** in Lilody and turn on **Handle in Streamer.bot** for the commands you want. By default, Lilody handles every command. Each action can then be setup through Streamer.bot the same as any other and integrated into existing permission systems and reward systems.
 
 For delegated search, bind **Search Spotify** to `!search` and **Select Search Result** to `!pick`. Both use the **!search · !pick** switch. Supply `lilodyChannelId` if your trigger does not provide the stream channel ID. **Command Help** serves both `!commands` and `!help`. Blacklist confirmation requires a moderator or broadcaster identity.
 
@@ -163,6 +171,12 @@ Open **Settings** and choose **Check for updates**. Lilody asks before it downlo
 <!-- lilody-changelog:start -->
 
 ### Latest
+
+### v2.5.0
+- Added saved Spotify playlists with editable aliases and a default stream playlist. Moderators can start a playlist immediately or shuffle it after the request queue finishes.
+- Added a Statistics page with period comparisons, request charts, top requesters, songs and artists.
+- Added optional chat announcements with custom text, timing and minimum chat activity. Announcements are off by default. With the current direct Kick relay, set minimum messages to 0 for time-based reminders.
+- Added playlist commands to the Commands page and the Streamer.bot action pack. Import the updated Lilody-Actions.sb to use the new actions.
 
 ### v2.4.0
 - Added Settings → Song Requests to customise maximum song length, queue size, waiting requests per viewer, and per-viewer and whole-chat command cooldowns.
