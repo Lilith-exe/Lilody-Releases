@@ -142,7 +142,7 @@ If you want to integrate Lilody into your current Streamer.bot workflow or if yo
 2. To let Lilody reply in chat, turn on **Authentication** in Streamer.bot and enter the same password in Lilody. Without one, Lilody can read chat but its commands can't reply.
 3. Test the connection and finish setup.
 
-Save a Spotify playlist link or URI in **Settings → Playlists**. The default playlist and aliases are saved per profile. Automatic playback must be enabled for a scheduled return. Lilody requests Spotify shuffle on the playback device when the saved playlist takes over. Requests added before the handoff take priority. A paused track waits for playback to resume. An immediate start can replace the current song and keeps waiting requests, but is held if a request is already being sent to Spotify. If Spotify loses the device or a start is uncertain, use `!playlist status` to check before rearming.
+Save a Spotify playlist link or URI in **Queue → Playlists**. The default playlist and aliases are saved per profile. Automatic playback must be enabled for a scheduled return. Lilody requests Spotify shuffle on the playback device when the saved playlist takes over. Requests added before the handoff take priority. A paused track waits for playback to resume. An immediate start can replace the current song and keeps waiting requests, but is held if a request is already being sent to Spotify. If Spotify loses the device or a start is uncertain, use `!playlist status` to check before rearming.
 
 To manage commands from Streamer.bot instead, import **Lilody-Actions.sb** from the ZIP (22 callable actions), open **Commands** in Lilody and turn on **Handle in Streamer.bot** for the commands you want. By default, Lilody handles every command. Each action can then be setup through Streamer.bot the same as any other and integrated into existing permission systems and reward systems.
 
@@ -171,6 +171,17 @@ Open **Settings** and choose **Check for updates**. Lilody asks before it downlo
 <!-- lilody-changelog:start -->
 
 ### Latest
+
+### v2.7.0
+- Added Chat tools and Rewards sidebar groups. Each opens with a chevron and keeps its pages together.
+- Added themes for the desktop app, pop-out players and OBS overlays.
+- Added per-command viewer groups and exemptions for cooldowns and per-viewer request limits. Streamer.bot handles permissions for commands it owns.
+- Added optional song tokens with earning rules, viewer balances, a leaderboard and rewards that can require approval. Tokens are off by default and ordinary song requests stay free.
+- Added Alternative Requests to map Twitch and Kick rewards to a song request, a priority request or a skip. Reconnect the Twitch stream account once for standalone redemptions. Standalone Kick redemptions require the updated relay.
+- Added a Frequently Skipped list with skip counts and actions to blacklist or dismiss each track.
+- Added playlist curation from request history and moved saved playlists to a Queue tab.
+- Added profile backup and restore. Request and announcement settings now save automatically.
+- Grouped commands by type and moved the Setup Guide into Settings, with a shortcut from Connections.
 
 ### v2.6.0
 - Added YouTube and YouTube Music song requests. Lilody matches music links to Spotify and offers up to three choices for ambiguous matches. No YouTube sign-in is needed.
