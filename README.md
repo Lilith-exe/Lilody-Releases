@@ -172,6 +172,10 @@ Open **Settings** and choose **Check for updates**. Lilody asks before it downlo
 
 ### Latest
 
+### v2.7.1
+- Fixed Twitch song searches through Streamer.bot that could ask for a channel and viewer ID. Viewers can now use !search and reply with a number to queue their choice.
+- Updated the Streamer.bot actions to look up the Twitch broadcaster when a trigger omits the channel ID. If Streamer.bot handles your commands, import the updated Lilody-Actions.sb.
+
 ### v2.7.0
 - Added Chat tools and Rewards sidebar groups. Each opens with a chevron and keeps its pages together.
 - Added themes for the desktop app, pop-out players and OBS overlays.
